@@ -63,13 +63,67 @@ def test_ensure_gitignore_preserves_custom_content_and_appends_harness(tmp_path)
     assert ".runs/" in result_content
     assert ".ai/" in result_content
     assert ".worktrees/" in result_content
+    assert ".herdr/" in result_content
     assert "AGENTS.md" in result_content
+    assert "docs/" in result_content
+    assert "examples/" in result_content
 
     # Running it again should be idempotent and not duplicate entries
     _ensure_gitignore(target_dir)
     double_content = gitignore.read_text(encoding="utf-8")
     assert double_content.count(".agents/") == 1
+    assert double_content.count(".herdr/") == 1
     assert double_content.count("AGENTS.md") == 1
+    assert double_content.count("docs/") == 1
+    assert double_content.count("examples/") == 1
+
+
+def test_ensure_gitignore_seeds_from_repo_template(tmp_path) -> None:
+    """Verifies _ensure_gitignore seeds new projects from repo_root/.gitignore."""
+    from harness_agent.cli import _ensure_gitignore
+
+    repo_root = tmp_path / "repo_root"
+    repo_root.mkdir()
+    (repo_root / ".gitignore").write_text(
+        "__pycache__/\n.pytest_cache/\n",
+        encoding="utf-8",
+    )
+
+    target_dir = tmp_path / "new_project"
+    target_dir.mkdir()
+
+    _ensure_gitignore(target_dir, repo_root=repo_root)
+
+    content = (target_dir / ".gitignore").read_text(encoding="utf-8")
+    assert "__pycache__/" in content
+    assert ".pytest_cache/" in content
+    for entry in (
+        ".agents/",
+        ".runs/",
+        ".ai/",
+        ".worktrees/",
+        ".herdr/",
+        "AGENTS.md",
+        "docs/",
+        "examples/",
+    ):
+        assert entry in content
+
+
+def test_init_cmd_creates_docs_worktrees_and_gitignore(tmp_path) -> None:
+    """Verifies `harness-agent init` creates docs/, .worktrees/, and .gitignore."""
+    from click.testing import CliRunner
+
+    from harness_agent.cli import main
+
+    target_dir = tmp_path / "scaffolded_proj"
+    runner = CliRunner()
+    result = runner.invoke(main, ["init", "--target-dir", str(target_dir), "--force"])
+
+    assert result.exit_code == 0, result.output
+    assert (target_dir / "docs").is_dir()
+    assert (target_dir / ".worktrees").is_dir()
+    assert (target_dir / ".gitignore").is_file()
 
 
 def test_sync_single_project_does_not_overwrite_precommit(tmp_path) -> None:
