@@ -98,7 +98,7 @@ def test_deterministic_pattern_matching_zero_tokens() -> None:
 def test_native_agy_command_construction() -> None:
     """Verify KnowledgeReflector builds correct CLI invocation with low effort."""
     reflector = KnowledgeReflector(
-        model="gemini-3.8-flash-low",
+        model="gemini-4-hydrogen-low",
         effort="low",
     )
 
@@ -138,7 +138,7 @@ def test_native_agy_command_construction() -> None:
         assert cmd_args[0] == "agy"
         assert cmd_args[1] == "-p"
         assert "--model" in cmd_args
-        assert cmd_args[cmd_args.index("--model") + 1] == "gemini-3.8-flash-low"
+        assert cmd_args[cmd_args.index("--model") + 1] == "gemini-4-hydrogen-low"
         assert "--effort" in cmd_args
         assert cmd_args[cmd_args.index("--effort") + 1] == "low"
         assert result is not None
@@ -586,7 +586,7 @@ def test_trigger_background_reflection_in_wait_for_task(tmp_path: Path) -> None:
     status_dir = tmp_path / ".ai" / "status"
     status_dir.mkdir(parents=True, exist_ok=True)
     flag_file = status_dir / "task_done.complete"
-    flag_file.write_text("status: COMPLETED\nmodel: gemini-3.8-flash-low\n", encoding="utf-8")
+    flag_file.write_text("status: COMPLETED\nmodel: gemini-4-hydrogen-low\n", encoding="utf-8")
 
     with patch("harness_agent.core.dispatch.trigger_background_reflection") as mock_trigger:
         ok, msg = HerdrDispatcher.wait_for_task(
@@ -653,7 +653,7 @@ def test_harvest_skips_empty_or_whitespace_error_messages() -> None:
 
 def test_execute_native_reflection_passes_create_no_window_on_windows() -> None:
     """Verify execute_native_reflection passes CREATE_NO_WINDOW on Windows platform."""
-    reflector = KnowledgeReflector(model="gemini-3.8-flash-low", effort="low")
+    reflector = KnowledgeReflector(model="gemini-4-hydrogen-low", effort="low")
     traj = IncidentTrajectory(
         session_id="session_win",
         incident_type=IncidentType.TOOL_ERROR_RECOVERY,

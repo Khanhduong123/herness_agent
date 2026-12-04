@@ -172,7 +172,7 @@ def test_wait_for_task_preserves_telemetry_or_active_model(tmp_path: Path, monke
 
     from harness_agent.core.dispatch import HerdrDispatcher
 
-    monkeypatch.setenv("AGY_MODEL", "gemini-3.8-flash")
+    monkeypatch.setenv("AGY_MODEL", "gemini-4-hydrogen-low")
 
     status_dir = tmp_path / ".ai" / "status"
     status_dir.mkdir(parents=True, exist_ok=True)
@@ -205,7 +205,7 @@ cached_tokens: 4000
         assert len(reader) == 1
         row = reader[0]
         assert row["task_id"] == "subtask_model_test"
-        assert row["model"] == "gemini-3.8-flash"
+        assert row["model"] == "gemini-4-hydrogen-low"
 
 
 @pytest.mark.asyncio
