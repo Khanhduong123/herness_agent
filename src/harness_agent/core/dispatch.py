@@ -418,8 +418,13 @@ class HerdrDispatcher:
             agy_flags.append("--dangerously-skip-permissions")
         if effort:
             agy_flags.extend(["--effort", effort])
-        if model and model.strip():
-            agy_flags.extend(["--model", model.strip()])
+        effective_model = model.strip() if model and model.strip() else None
+        if effective_model is None:
+            from harness_agent.core.models import ROLE_REGISTRY, AgentRole
+
+            effective_model = ROLE_REGISTRY[AgentRole.CODER].default_model
+        if effective_model:
+            agy_flags.extend(["--model", effective_model])
         if skill_files:
             for sf in skill_files:
                 agy_flags.extend(["--skill-file", Path(sf).as_posix()])

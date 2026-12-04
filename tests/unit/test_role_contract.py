@@ -98,3 +98,12 @@ def test_agent_role_missing_normalization():
     assert AgentRole("backend-engineer") is None or AgentRole("ai-ml") == AgentRole.AI_ML
     assert AgentRole("SECURITY-REVIEWER") == AgentRole.SECURITY_REVIEWER
     assert AgentRole("coder") == AgentRole.CODER
+
+
+def test_role_registry_coder_defaults():
+    """Verify ROLE_REGISTRY[AgentRole.CODER] defaults to gemini-4-hydrogen-low and low effort."""
+    from harness_agent.core.models import ROLE_REGISTRY
+
+    coder_contract = ROLE_REGISTRY[AgentRole.CODER]
+    assert coder_contract.default_model == "gemini-4-hydrogen-low"
+    assert coder_contract.default_effort == "low"

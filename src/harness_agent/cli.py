@@ -1076,6 +1076,12 @@ def dispatch_cmd(
     }
     if model is not None:
         start_agent_kwargs["model"] = model
+    else:
+        from harness_agent.core.models import ROLE_REGISTRY, AgentRole
+
+        default_model = ROLE_REGISTRY[AgentRole.CODER].default_model
+        if default_model:
+            start_agent_kwargs["model"] = default_model
     ok, start_msg = HerdrDispatcher.start_agent(**start_agent_kwargs)
     if not ok:
         click.secho(f"[FAIL] Failed to start agent: {start_msg}", fg="red")
@@ -1511,8 +1517,8 @@ def learn_group() -> None:
 )
 @click.option(
     "--model",
-    default="gemini-3.8-flash-low",
-    help="Model name (default: gemini-3.8-flash-low)",
+    default="gemini-4-hydrogen-low",
+    help="Model name (default: gemini-4-hydrogen-low)",
 )
 @click.option("--effort", default="low", help="Effort setting (default: low)")
 @click.option("--dry-run", is_flag=True, help="Preview extracted rules without writing files")

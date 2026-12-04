@@ -353,7 +353,7 @@ def test_get_active_model_resolution(monkeypatch):
     monkeypatch.delenv("MODEL", raising=False)
 
     # Default catalog
-    assert get_active_model() == "gemini-3.8-flash"
+    assert get_active_model() == "gemini-4-hydrogen-low"
 
     # Override takes precedence
     assert get_active_model("claude-3-5-sonnet") == "claude-3-5-sonnet"
@@ -374,6 +374,12 @@ def test_get_active_model_resolution(monkeypatch):
 
 def test_family_resolution_flash_and_pro():
     """TC-02 & TC-03: Smart family fallback for variants."""
+    # Hydrogen family
+    hydrogen_rates = ModelPricing.get_model_rates("gemini-4-hydrogen-low")
+    assert hydrogen_rates["input"] == 0.75
+    assert hydrogen_rates["output"] == 3.75
+    assert hydrogen_rates["cached"] == 0.075
+
     # Flash family (modern defaults to 0.75 / 3.75 / 0.075)
     flash_variant = ModelPricing.get_model_rates("gemini-3.8-flash-medium")
     assert flash_variant["input"] == 0.75
