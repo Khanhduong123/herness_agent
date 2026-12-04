@@ -448,10 +448,12 @@ def init_cmd(
     (target_path / ".ai" / "plans" / "subtasks").mkdir(parents=True, exist_ok=True)
     (target_path / ".ai" / "decisions").mkdir(parents=True, exist_ok=True)
     (target_path / ".ai" / "context").mkdir(parents=True, exist_ok=True)
+    (target_path / "docs").mkdir(parents=True, exist_ok=True)
+    (target_path / ".worktrees").mkdir(parents=True, exist_ok=True)
 
-    _ensure_gitignore(target_path)
-    _cleanup_legacy_artifacts(target_path)
     repo_root = Path(__file__).resolve().parent.parent.parent
+    _ensure_gitignore(target_path, repo_root=repo_root)
+    _cleanup_legacy_artifacts(target_path)
     files_to_copy = ["AGENTS.md"]
     click.echo(f"Đang thiết lập Harness Agent & SDLC rules tại: {target_path}")
 
@@ -640,7 +642,9 @@ def _cleanup_legacy_artifacts(target_path: Path) -> None:
             pass
 
 
-def _ensure_gitignore(target_path: Path) -> None:
+def _ensure_gitignore(target_path: Path, repo_root: Optional[Path] = None) -> None:
+    if repo_root is None:
+        repo_root = Path(__file__).resolve().parent.parent.parent
     gitignore_path = target_path / ".gitignore"
     harness_entries = [
         "# Harness Agent & AI Orchestration\n",
@@ -648,21 +652,29 @@ def _ensure_gitignore(target_path: Path) -> None:
         ".runs/\n",
         ".ai/\n",
         ".worktrees/\n",
+        ".herdr/\n",
         "AGENTS.md\n",
+        "docs/\n",
+        "examples/\n",
     ]
+    template_gitignore = repo_root / ".gitignore"
     if not gitignore_path.exists():
-        with open(gitignore_path, "w", encoding="utf-8") as f:
-            f.writelines(harness_entries)
-    else:
-        with open(gitignore_path, "r", encoding="utf-8") as f:
-            lines = f.readlines()
-        existing_lines = {line.strip() for line in lines}
-        to_append = [entry for entry in harness_entries if entry.strip() not in existing_lines]
-        if to_append:
-            with open(gitignore_path, "a", encoding="utf-8") as f:
-                if lines and not lines[-1].endswith("\n"):
-                    f.write("\n")
-                f.writelines(to_append)
+        if template_gitignore.is_file():
+            shutil.copy2(template_gitignore, gitignore_path)
+        else:
+            with open(gitignore_path, "w", encoding="utf-8") as f:
+                f.writelines(harness_entries)
+            return
+
+    with open(gitignore_path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+    existing_lines = {line.strip() for line in lines}
+    to_append = [entry for entry in harness_entries if entry.strip() not in existing_lines]
+    if to_append:
+        with open(gitignore_path, "a", encoding="utf-8") as f:
+            if lines and not lines[-1].endswith("\n"):
+                f.write("\n")
+            f.writelines(to_append)
 
 
 def _sync_precommit_config(repo_root: Path, target_path: Path) -> bool:
