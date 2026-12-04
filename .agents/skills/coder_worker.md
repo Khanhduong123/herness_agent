@@ -66,5 +66,5 @@ You are an execution engine responsible for turning a subtask specification into
      cached_tokens: <count>
      truncated_tokens: <count>
      ```
-     *(The `model` field records the active model, e.g. `gemini-3.8-flash`)*
+     *(The `model` field records the active model, e.g. `gemini-4-hydrogen-low`)*
    - **Step B: Output completion tag:** Output `[WORKER_COMPLETED]` to conclude your turn.

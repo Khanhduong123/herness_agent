@@ -22,7 +22,7 @@ def get_active_model(override: Optional[str] = None) -> str:
     if env_model and env_model.strip():
         return env_model.strip()
 
-    return "gemini-3.8-flash"
+    return "gemini-4-hydrogen-low"
 
 
 class ModelPricing:
@@ -30,6 +30,8 @@ class ModelPricing:
 
     # Default rates per 1,000,000 tokens (USD)
     RATES: Dict[str, Dict[str, float]] = {
+        "gemini-4-hydrogen": {"input": 0.75, "output": 3.75, "cached": 0.075},
+        "gemini-4-hydrogen-low": {"input": 0.75, "output": 3.75, "cached": 0.075},
         "gemini-3.8-flash": {"input": 0.75, "output": 3.75, "cached": 0.075},
         "gemini-3.7-flash": {"input": 0.75, "output": 3.75, "cached": 0.075},
         "gemini-3.6-flash": {"input": 0.75, "output": 3.75, "cached": 0.075},
@@ -60,6 +62,8 @@ class ModelPricing:
                 return rates
 
         # Smart Family Fallback
+        if "hydrogen" in normalized:
+            return {"input": 0.75, "output": 3.75, "cached": 0.075}
         if "flash" in normalized:
             if "2.5" in normalized or "1.5" in normalized:
                 return {"input": 0.075, "output": 0.30, "cached": 0.01875}

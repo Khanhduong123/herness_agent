@@ -70,7 +70,7 @@ class KnowledgeReflector:
         output_dir: str | Path = ".ai/learned",
         skills_dir: str | Path = ".agents/skills",
         skills_archive_dir: str | Path = ".agents/skills-archive",
-        model: str = "gemini-3.8-flash-low",
+        model: str = "gemini-4-hydrogen-low",
         effort: str = "low",
     ) -> None:
         self.output_dir = Path(output_dir)
@@ -377,7 +377,7 @@ class KnowledgeReflector:
         return rule, anti_pattern
 
     def execute_native_reflection(self, trajectory: IncidentTrajectory) -> Optional[Dict[str, Any]]:
-        """Execute agy subprocess to reflect on incident with gemini-3.8-flash-low."""
+        """Execute agy subprocess to reflect on incident with gemini-4-hydrogen-low."""
         prompt = MICRO_PROMPT_TEMPLATE.format(
             session_id=trajectory.session_id,
             incident_type=trajectory.incident_type.value,

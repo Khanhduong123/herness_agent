@@ -295,7 +295,7 @@ ROLE_REGISTRY: Dict[AgentRole, RoleContract] = {
             "manage_task",
             "ask_question",
         ],
-        default_model=None,
+        default_model="gemini-4-hydrogen-low",
         default_effort="low",
     ),
     AgentRole.TESTER: RoleContract(
