@@ -7,7 +7,7 @@ task_id: [task_id]
 ## [ROLE ANCHOR]
 - **Assigned Role:** [Leaf Coder Worker / QA Tester / Specifier]
 - **Task Identifier:** `[task_id]` - [Task Name]
-- **Target Feature Branch:** `feat/[feature_name]`
+- **Target Branch:** `feat/[feature_name]` (or `fix/[bug_name]` for bugfixes; never `feat/fix-...`)
 - **Isolated Worktree Branch:** `agent/[task_id]`
 - **Criticality Level:** [CRITICAL | HIGH | MEDIUM | LOW]
 - **Status Lifecycle:** `PENDING`

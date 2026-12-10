@@ -92,7 +92,7 @@ After committing in the subtask worktree and completing initial quality checks:
 5. **Push Feature Branch to Remote**:
    The agent **MUST automatically push** the feature branch to the remote repository:
    ```powershell
-   git push -u origin feat/<feature_name>
+   git push -u origin feat/<feature_name>  # or fix/<bug_name> for bugfixes
    ```
 6. **Create Pull Request**:
    The agent **MUST create a Pull Request** targeting `main` (or `dev`) using the automated CLI tool:
