@@ -600,6 +600,27 @@ class TestHerdrDispatcherLifecycle:
                 check=False,
             )
 
+    def test_create_feature_branch_preserves_fix_and_hotfix_prefixes(self) -> None:
+        """create_feature_branch preserves fix/ and hotfix/ and normalizes fix-."""
+        for input_name, expected_branch in [
+            ("fix/login-bug", "fix/login-bug"),
+            ("fix-login-bug", "fix/login-bug"),
+            ("hotfix/urgent", "hotfix/urgent"),
+        ]:
+            status_proc = MagicMock(returncode=0, stdout="", stderr="")
+            checkout_proc = MagicMock(returncode=0, stdout="Switched to new branch", stderr="")
+            with patch("subprocess.run", side_effect=[status_proc, checkout_proc]) as mock_run:
+                ok, msg = HerdrDispatcher.create_feature_branch(input_name, base_branch="main")
+                assert ok is True
+                assert f"Created and checked out branch '{expected_branch}'" in msg
+                mock_run.assert_called_with(
+                    ["git", "checkout", "-b", expected_branch, "main"],
+                    cwd=None,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+
     def test_create_feature_branch_failure(self) -> None:
         """create_feature_branch handles git checkout failure."""
         status_proc = MagicMock(returncode=0, stdout="", stderr="")

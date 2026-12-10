@@ -191,7 +191,7 @@ git branch -D agent/<task_id>
 
 ```powershell
 # 1. Create isolated Git worktree branching from feature branch:
-git worktree add -b agent/<task_id> .worktrees/agent/<task_id> feat/<feature_name>
+git worktree add -b agent/<task_id> .worktrees/agent/<task_id> feat/<feature_name>  # or fix/<bug_name> for bugfixes
 
 # 2. Worktree Environment Setup (copy .env files if present):
 Copy-Item -Path ".env*" -Destination ".worktrees/agent/<task_id>/" -ErrorAction SilentlyContinue
@@ -236,7 +236,7 @@ herdr pane close <pane_id>
 git worktree remove --force .worktrees/agent/<task_id>
 git branch -d agent/<task_id>
 conda run -n pytorch pytest tests/
-git push -u origin feat/<feature_name>
+git push -u origin feat/<feature_name>  # or fix/<bug_name> for bugfixes
 conda run -n pytorch harness-agent pr create --base main
 
 # 7. Abort Flow (if timed out or failed 3 critic cycles):
