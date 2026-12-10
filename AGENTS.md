@@ -39,7 +39,7 @@
 
 ### Tier 1: Infrastructure & Tool-Level Guardrails
 - **Zero Root-Repo Mutations:** Orchestrator never modifies files directly in root. Internal subagents (`invoke_subagent`, `define_subagent`) are strictly locked out.
-- **Mandatory Git Worktree Isolation:** Code edits MUST run in an isolated Git worktree: `git worktree add -b agent/<task_id> .worktrees/agent/<task_id> feat/<feature_name>`. Copy `.env*` files to worktree if present.
+- **Mandatory Git Worktree Isolation:** Code edits MUST run in an isolated Git worktree: `git worktree add -b agent/<task_id> .worktrees/agent/<task_id> feat/<feature_name>` (use `feat/<feature_name>` for features and `fix/<bug_name>` for bugfixes; never `feat/fix-...`). Copy `.env*` files to worktree if present.
 - **Multiplexer Workspace Protocol:** Launch workers interactively in explicit Herdr panes with low effort and bypass permissions:
   `herdr agent start worker_<task_id> --kind agy --pane <pane_id> --cwd .worktrees/agent/<task_id> -- --effort low --dangerously-skip-permissions`
 - **Socket/Prompt Dispatch Contract:** Dispatch prompts strictly via Herdr socket:
@@ -123,7 +123,7 @@ When a **Coder** completes implementation:
 ## 3. Git Operations: Terminal Execution & Tool Boundaries
 
 - **Tool Boundaries**: Python source (`src/`) must NEVER call Git directly. All git operations run in the terminal shell. Worktree isolation uses `git worktree add -b agent/<task_id> .worktrees/agent/<task_id>`.
-- **Merge Lock**: Merging to protected branches (`main`, `master`, `dev`) is exclusively reserved for the human user (NO AUTOMATED MERGING). Automated merges are strictly forbidden. Always use feature branches (`feat/...`).
+- **Merge Lock**: Merging to protected branches (`main`, `master`, `dev`) is exclusively reserved for the human user (NO AUTOMATED MERGING). Automated merges are strictly forbidden. Always use `feat/<feature_name>` for features and `fix/<bug_name>` for bugfixes (never `feat/fix-...`).
 - **Feature Branch & Worktree Hierarchy**:
   1. Branch feature: `git checkout -b feat/<name> main`
   2. Provision subtask: `git worktree add -b agent/<task_id> .worktrees/agent/<task_id> feat/<name>`

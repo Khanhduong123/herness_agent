@@ -1028,10 +1028,12 @@ class HerdrDispatcher:
         base_branch: str = "main",
         repo_root: Optional[Path] = None,
     ) -> Tuple[bool, str]:
-        """Create and checkout a new feature branch from base_branch.
+        """Create and checkout a new feature or fix branch from base_branch.
 
         Args:
-            feature_name: Feature name (prefixed with feat/ if not already).
+            feature_name: Branch or feature name. Preserves conventional prefixes
+                (feat/, fix/, hotfix/, refactor/, chore/, docs/, test/, perf/, ci/, build/),
+                normalizes 'fix-<name>' to 'fix/<name>', and defaults to 'feat/<name>'.
             base_branch: Base branch name (default: main).
             repo_root: Optional repository root path.
 
@@ -1059,7 +1061,24 @@ class HerdrDispatcher:
                 "Working tree is dirty. Stash or commit changes before creating feature branch.",
             )
 
-        branch_name = feature_name if feature_name.startswith("feat/") else f"feat/{feature_name}"
+        conventional_prefixes = (
+            "feat/",
+            "fix/",
+            "hotfix/",
+            "refactor/",
+            "chore/",
+            "docs/",
+            "test/",
+            "perf/",
+            "ci/",
+            "build/",
+        )
+        if feature_name.startswith(conventional_prefixes):
+            branch_name = feature_name
+        elif feature_name.startswith("fix-") and len(feature_name) > 4:
+            branch_name = f"fix/{feature_name[4:]}"
+        else:
+            branch_name = f"feat/{feature_name}"
         try:
             checkout_proc = subprocess.run(
                 ["git", "checkout", "-b", branch_name, base_branch],

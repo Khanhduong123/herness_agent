@@ -20,7 +20,7 @@ When a Worker Agent receives a subtask from the Orchestrator, it must **not** mo
 ### Orchestrator Interactive Dispatch Lifecycle
 1. **Create Isolated Worktree from Feature Branch (Native Git)**:
    ```powershell
-   git worktree add -b agent/<task_id> .worktrees/agent/<task_id> feat/<feature_name>
+   git worktree add -b agent/<task_id> .worktrees/agent/<task_id> feat/<feature_name>  # or fix/<bug_name> for bugfixes
    ```
 2. **Worktree Environment Setup (Copy Configuration Files)**:
    ```powershell
@@ -83,6 +83,6 @@ The Central Orchestrator is responsible for reviewing the work, merging back to 
    ```
 4. **Push & Create Pull Request to Main**:
    ```powershell
-   git push -u origin feat/<feature_name>
+   git push -u origin feat/<feature_name>  # or fix/<bug_name> for bugfixes
    conda run -n pytorch harness-agent pr create --base main
    ```

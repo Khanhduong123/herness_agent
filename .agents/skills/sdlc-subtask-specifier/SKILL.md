@@ -139,7 +139,7 @@ Every Sub-Spec MUST provide exact, copy-pasteable commands targeting the specifi
 
 - **Plan ID:** `[plan_id]`
 - **Task ID:** `[task_id]`
-- **Target Feature Branch:** `feat/[feature_name]`
+- **Target Branch:** `feat/[feature_name]` (or `fix/[bug_name]` for bugfixes; never `feat/fix-...`)
 - **Isolated Worktree Branch:** `agent/[task_id]`
 - **Assigned Worker Role:** Coder (`worker_[task_id]`)
 - **Status Lifecycle:** `PENDING`
